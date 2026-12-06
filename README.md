@@ -45,7 +45,7 @@ A task takes one row, the first that matches from the top, plus every add-on tha
 
 | Task | Skills it loads — all of them |
 |---|---|
-| **1 · Tiny fix** (one file, 10 changed lines or fewer, nothing new) | none: the detector still runs on the file |
+| **1 · Tiny fix** (one file, 10 changed lines or fewer, nothing new) | `make-interfaces-feel-better` (quick review), plus the detector on the file |
 | **2 · Review or audit** | `impeccable` (critique + detector) · `emil-design-eng` · `make-interfaces-feel-better` · `web-design-guidelines` · `design:accessibility-review` · `modern-web-guidance` |
 | **3 · New page, site or surface** | `frontend-design` · `design-taste-frontend` · `hallmark` · `impeccable` · `modern-web-guidance` |
 | **4 · Change or improve existing UI** | `impeccable` · `emil-design-eng` · `make-interfaces-feel-better` · `frontend-design` · `modern-web-guidance` |

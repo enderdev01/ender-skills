@@ -24,7 +24,7 @@ Load once per task, before writing, changing or reviewing user interface: compon
 
 | # | Primary row (first match wins) | Invoke all |
 |---|---|---|
-| 1 | Tiny fix: one file, 10 changed lines or fewer, no new element, state or animation | none; no add-on rows |
+| 1 | Tiny fix: one file, 10 changed lines or fewer, no new element, state or animation | `make-interfaces-feel-better` (quick review); no add-on rows |
 | 2 | Review or audit, with or without fixes | `impeccable` (critique + detector), `emil-design-eng`, `make-interfaces-feel-better` (full review), `web-design-guidelines`, `design:accessibility-review`, `modern-web-guidance:modern-web-guidance` |
 | 3 | New page, site or surface | `frontend-design:frontend-design`, `design-taste-frontend`, `hallmark`, `impeccable`, `modern-web-guidance:modern-web-guidance` |
 | 4 | Change or improve existing UI | `impeccable`, `emil-design-eng`, `make-interfaces-feel-better`, `frontend-design:frontend-design`, `modern-web-guidance:modern-web-guidance` |

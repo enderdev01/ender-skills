@@ -11,7 +11,7 @@ ones were read before being pinned: `ensure-skills.sh` installs exactly that com
 | `frontend-design` | Anthropic | plugin `frontend-design@claude-plugins-official` ([anthropics/skills](https://github.com/anthropics/skills)) | plugin | Markdown |
 | `modern-web-guidance` | Google Chrome | plugin `modern-web-guidance@googlechrome` ([GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)) | plugin | `npx modern-web-guidance` search/retrieve |
 | `impeccable` | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [impeccable.style](https://impeccable.style) | ask | Its own scripts (context, detector) |
-| `emil-design-eng`, `review-animations` | Emil Kowalski | [emilkowalski/skills](https://github.com/emilkowalski/skills) | ask | Markdown |
+| 17 web skills: `emil-design-eng`, `review-animations`, `animate`, `choreograph`, `animation-performance`, `improve-animations`, `find-animation-opportunities`, `remove-animations`, `animation-vocabulary`, `gestures`, `apple-design`, `break-ui`, `fix-layout-shift`, `mobile-native`, `pick-ui-library`, `ask-sonner`, `prototype` | Emil Kowalski | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/<name>` | `f2a50de` | Markdown only (all 21 skills in the repo are text; `animate-expo`, `write-swift`, `ask-emil`, `learn-taste` are not used here) |
 | `hallmark` | Hallmark contributors | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | ask | See its repo |
 | `design:accessibility-review` | Anthropic | `design` plugin ([anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)) | ask | Markdown |
 

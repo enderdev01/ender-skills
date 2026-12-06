@@ -21,8 +21,8 @@ the start of a task, the rest sit idle, and a review ends up being "it looks fin
 | | Part | What it does |
 |---|---|---|
 | 1 | **The skill** | A table that maps each kind of UI task to *every* skill it needs, plus non-negotiable rules: measure before you claim, list the skills used in the PR. |
-| 2 | **The installer** | `ensure-skills.sh` checks the required skills before each task. Missing ones with a pinned, reviewed source are installed on the spot; the rest are reported with their source so a person decides. |
-| 3 | **The hook** | Fires when a prompt talks about UI or before an edit to a UI file, and reminds the agent to load the skill. It does not rely on the agent remembering. |
+| 2 | **The installer** | `ensure-skills.sh --check` looks for the required skills once per task, with no network. Missing ones with a pinned, reviewed source are then installed on the spot; the rest are reported with their source so a person decides. |
+| 3 | **The hook** | Fires when a prompt talks about UI or before an edit to a UI file, and reminds the agent to load the skill. It does not rely on the agent remembering. On edits it speaks at most once every 30 minutes per session. |
 
 ## How it works
 
@@ -41,20 +41,23 @@ flowchart LR
 
 ### `ender-ui-quality`
 
+A task takes one row, the first that matches from the top, plus every add-on that applies.
+
 | Task | Skills it loads — all of them |
 |---|---|
-| **New page, site or surface** | `frontend-design` · `design-taste-frontend` · `hallmark` · `impeccable` · `modern-web-guidance` |
-| **Change or improve existing UI** | `impeccable` · `emil-design-eng` · `make-interfaces-feel-better` · `frontend-design` · `modern-web-guidance` |
-| **Review or audit** | `impeccable` (critique + detector) · `emil-design-eng` · `make-interfaces-feel-better` · `web-design-guidelines` · `design:accessibility-review` · `modern-web-guidance` |
-| **Motion or interaction** | adds `emil-design-eng` · `review-animations` |
-| **Forms, dialogs, menus, tables** | `modern-web-guidance` retrieves the matching guide |
+| **1 · Tiny fix** (one file, 10 changed lines or fewer, nothing new) | none: the detector still runs on the file |
+| **2 · Review or audit** | `impeccable` (critique + detector) · `emil-design-eng` · `make-interfaces-feel-better` · `web-design-guidelines` · `design:accessibility-review` · `modern-web-guidance` |
+| **3 · New page, site or surface** | `frontend-design` · `design-taste-frontend` · `hallmark` · `impeccable` · `modern-web-guidance` |
+| **4 · Change or improve existing UI** | `impeccable` · `emil-design-eng` · `make-interfaces-feel-better` · `frontend-design` · `modern-web-guidance` |
+| **Add-on · Motion or interaction** | adds `emil-design-eng` · `review-animations` |
+| **Add-on · Forms, dialogs, menus, tables** | `modern-web-guidance` retrieves the matching guide |
 
 **Rules the agent cannot skip**
 
-- Check and install required skills first; never install from an unpinned or unreviewed source.
-- Load every skill in the row with the Skill tool *before* editing or reviewing.
-- A review is not done without numbers: the `impeccable` detector and axe-core (WCAG 2.2 AA) at 1440 px and 390 px, signed in when the app has auth.
-- Findings come as a Before / After / Why table; the PR body lists the skills used.
+- Check required skills once per task; never install from an unpinned or unreviewed source.
+- Load every skill in the row with the Skill tool *before* editing or reviewing, once per task.
+- No result without numbers: the `impeccable` detector, and from row 2 on axe-core (WCAG 2.2 AA) at 1440 px and 390 px, signed in when the app has auth. What could not be measured is reported as "not measured" with the reason.
+- The report names the row and the skills invoked; findings come as a Before / After / Why table; the PR body lists the skills used.
 
 ## Install
 
@@ -91,21 +94,23 @@ mkdir -p ~/.claude/hooks && cp ender-skills/hooks/ender-ui-quality-reminder.sh ~
 }
 ```
 
-Merge these entries into your existing `hooks` arrays rather than replacing them. The hook needs `jq`; its
-skill check is a filesystem lookup and takes well under a second.
+Merge these entries into your existing `hooks` arrays rather than replacing them. The hook needs `jq` (without it,
+it stays silent); its skill check is a filesystem lookup that runs only for UI prompts and files and takes
+well under a second.
 
 ## What gets installed automatically
 
 `ensure-skills.sh` only forces what it can pin. Everything else is reported with its source, so you read it
-before it runs on your machine.
+before it runs on your machine. A skill folder is fetched whole and then moved into place in one step, and the
+fetched commit is compared with the pin. Exit code 0 means complete, 1 means something is missing.
 
 | Skill | When missing | Pinned to |
 |---|---|---|
 | `design-taste-frontend` | installed | `Leonxlnx/taste-skill@952435f` |
 | `make-interfaces-feel-better` | installed | `jakubkrehel/make-interfaces-feel-better@7e2fab5` |
 | `web-design-guidelines` | installed | `vercel-labs/agent-skills@5a37a63` |
-| `frontend-design` | installed | plugin `frontend-design@claude-plugins-official` |
-| `modern-web-guidance` | installed | plugin `modern-web-guidance@googlechrome` |
+| `frontend-design` | installed | plugin `frontend-design@claude-plugins-official` (marketplace version, no commit pin) |
+| `modern-web-guidance` | installed | plugin `modern-web-guidance@googlechrome` (marketplace version, no commit pin) |
 | `impeccable`, `emil-design-eng`, `review-animations`, `hallmark`, `design:accessibility-review` | **asks**, prints the source | — |
 
 Each pinned commit was read before it was pinned: what it runs is written down in
@@ -141,7 +146,7 @@ third-party skill, read its code, add it to `ensure-skills.sh` at a fixed commit
 
 Los agentes de código traen buenas skills de diseño instaladas y se olvidan de cargarlas.
 **`ender-ui-quality`** lo resuelve con tres piezas: una **skill** que asigna a cada tipo de tarea de UI todas
-las skills que necesita, un **instalador** (`ensure-skills.sh`) que antes de cada tarea instala las que tienen
+las skills que necesita, un **instalador** (`ensure-skills.sh`) que una vez por tarea instala las que tienen
 un origen revisado y fijado y pregunta por las demás, y un **hook** que se lo recuerda al agente cuando un
 mensaje habla de UI o antes de editar un archivo de interfaz.
 

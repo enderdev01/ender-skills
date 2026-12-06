@@ -15,6 +15,9 @@ ones were read before being pinned: `ensure-skills.sh` installs exactly that com
 | `hallmark` | Hallmark contributors | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | ask | See its repo |
 | `design:accessibility-review` | Anthropic | `design` plugin ([anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)) | ask | Markdown |
 
+"plugin" means the skill is installed with `claude plugin install` at the version its marketplace serves: it
+is not tied to a commit.
+
 "ask" means `ensure-skills.sh` reports the skill and its source instead of installing it: install it from the
 source above once you have read it, then add a pinned entry to the script if you want it forced.
 

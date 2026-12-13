@@ -65,6 +65,7 @@ A task takes one row, the first that matches from the top, plus every add-on tha
 - Check required skills once per task; never install from an unpinned or unreviewed source.
 - Load every skill in the row with the Skill tool *before* editing or reviewing, once per task.
 - No result without numbers: the `impeccable` detector, and from row 2 on axe-core (WCAG 2.2 AA) at 1440 px and 390 px, signed in when the app has auth. What could not be measured is reported as "not measured" with the reason.
+- Every frontend change, even a tiny fix, ends with an exhaustive review: E2E on what changed, an impact % from the code to decide which other screens to check, real taps in Safari, no focus ring left after a tap, and a visible one with the keyboard.
 - The report names the row and the skills invoked; findings come as a Before / After / Why table; the PR body lists the skills used.
 
 ## Install

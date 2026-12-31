@@ -77,15 +77,14 @@ ask() {
 }
 
 force_git design-taste-frontend Leonxlnx/taste-skill 952435f63acece7d2fcb4b4d3c1786c1c43603e0 skills/taste-skill
-force_git make-interfaces-feel-better jakubkrehel/make-interfaces-feel-better 7e2fab591128e6d41fa03e04f4a4926136c0b3cf skills/make-interfaces-feel-better
+force_git make-interfaces-feel-better jakubkrehel/make-interfaces-feel-better 120bddc4ccd092115d1d1db3df43f89b5b274f2c skills/make-interfaces-feel-better
 force_git web-design-guidelines vercel-labs/agent-skills 5a37a6329fbad3666c3207392a6a7c0110e92efb skills/web-design-guidelines
 force_plugin frontend-design frontend-design@claude-plugins-official
 force_plugin modern-web-guidance modern-web-guidance@googlechrome GoogleChrome/modern-web-guidance
 # Emil Kowalski's web skills (text only, reviewed at this commit). Left out: animate-expo, write-swift (not web),
-# ask-emil (a router this table replaces), learn-taste (user-invoked only).
-EMIL=f2a50de0df80919bea4a498af1c7d2b38bce5ebf
-for s in emil-design-eng review-animations animate choreograph animation-performance improve-animations \
-         find-animation-opportunities remove-animations animation-vocabulary gestures apple-design break-ui \
+# ask-emil (a router this table replaces), learn-taste (user-invoked only), ui-research (not reviewed).
+EMIL=3ee2f065beba5b627beba0217d79d17b9c2a8423
+for s in emil-design-eng improve-animations choreograph animation-vocabulary gestures apple-design break-ui \
          fix-layout-shift mobile-native pick-ui-library ask-sonner prototype; do
   force_git "$s" emilkowalski/skills "$EMIL" "skills/$s"
 done

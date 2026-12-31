@@ -3,17 +3,17 @@
 `transitions-ds` has a recipe per component and state, a state matrix, and adapters for Radix, shadcn and Base UI.
 `transitions-dev` has the rest of the library. Emil's skills hold the judgement. Use them together, in this order:
 
-1. **Should it move?** The frequency gate in `animate` decides. Its "no" beats any recipe.
+1. **Should it move?** The frequency gate in `emil-design-eng` decides. Its "no" beats any recipe.
 2. **Which recipe?** Find the component in `transitions-ds/_state-matrix.md` and open only that recipe file, plus
    `_adapters.md` when the project uses a component library. Fall back to `transitions-dev`.
-3. **Apply the corrections below**, then review the result with `review-animations`.
+3. **Apply the corrections below**, then review the result with `improve-animations` in `review` mode.
 
 ## When they disagree
 
 | Point | Do |
 |---|---|
 | Command palette, keyboard shortcuts, 100+ uses a day | No animation, although `transitions-ds` maps the palette to its dialog recipe |
-| Drag, flick, springs | `gestures`: velocity over the last moments of the drag, not the average the sheet recipe uses |
+| Drag, flick, springs | `gestures`: velocity of the last move of the drag, not the average the sheet recipe uses |
 | Duration of non-overlay UI | Emil's limit, under 300 ms, even if the recipe is longer |
 | Removing a list row | Fade and close the gap together; the recipe's fade-then-fold takes about twice as long |
 | Label swap that changes a button's width | Lock or tween the width (`button-loading`, `card-resize`). Emil's "never animate width" does not justify a jump |

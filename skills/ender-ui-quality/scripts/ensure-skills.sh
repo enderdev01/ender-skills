@@ -89,6 +89,13 @@ for s in emil-design-eng review-animations animate choreograph animation-perform
          fix-layout-shift mobile-native pick-ui-library ask-sonner prototype; do
   force_git "$s" emilkowalski/skills "$EMIL" "skills/$s"
 done
+# Jakub Antalik's motion recipes (Markdown and CSS only, reviewed at this commit). Left out: transitions-polish
+# (transitions-ds restates its rules) and transitions-ui-generation (niche effect). Free to use, not to republish:
+# install from the source, never copy them into this repo.
+TRANSITIONS=cc33d357f8b58122b30d722fd08468a16ca30716
+for s in transitions-ds transitions-dev; do
+  force_git "$s" Jakubantalik/transitions.dev "$TRANSITIONS" "skills/$s"
+done
 ask impeccable skill https://github.com/pbakaus/impeccable
 ask hallmark skill https://github.com/Nutlope/hallmark
 ask accessibility-review plugin "design plugin, https://github.com/anthropics/knowledge-work-plugins"

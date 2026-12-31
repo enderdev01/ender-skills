@@ -4,7 +4,7 @@ description: "Trigger: UI, design, interface, component, screen, button, layout,
 license: Apache-2.0
 metadata:
   author: "enderdev01"
-  version: "1.4"
+  version: "1.5"
 ---
 
 ## Activation Contract
@@ -20,6 +20,7 @@ Load once per task, before writing, changing or reviewing user interface: compon
 - Never report a result without the step 4 measurement.
 - Every frontend change, row 1 included, ends with the exhaustive review of step 5, unasked. A change is not done, and is not offered for commit or deploy, before it.
 - A tap never leaves a focus ring (text fields being edited excepted); the keyboard always shows one.
+- Emil's skills decide whether something moves, its gestures and its duration limits; `transitions-ds` and `transitions-dev` supply the recipe. Before using a recipe read `references/transitions.md`: its corrections are mandatory.
 - Skills this collection owns are named with the `ender-` prefix.
 
 ## Decision Gates
@@ -34,6 +35,7 @@ Load once per task, before writing, changing or reviewing user interface: compon
 | Add-on row | Add |
 |---|---|
 | Motion or interaction | `emil-design-eng`, `review-animations`; new animation `animate`; several elements at once `choreograph`; jank `animation-performance` |
+| A component changes state: press, loading, error, open/close, tabs, list rows, numbers, toasts | the Motion row, plus `transitions-ds`; `transitions-dev` only when `transitions-ds` has no recipe for it |
 | Motion audit (row 2 on UI that animates) | `improve-animations`, `find-animation-opportunities`, `remove-animations` |
 | Drag, swipe, sheets, springs | `gestures`, `apple-design` |
 | User content, lists, counts | `break-ui` |
@@ -66,5 +68,6 @@ A row 1 fix that grows past its limits becomes row 4.
 ## References
 
 - `references/exhaustive-review.md` — the review every frontend change ends with: E2E on the change, impact %, touch in Safari, focus.
+- `references/transitions.md` — how to use the Transitions recipes with Emil's rules: who decides what, and the corrections every recipe needs.
 - `references/sources.md` — where each skill comes from and, for third-party ones, the reviewed commit.
 - `scripts/ensure-skills.sh` — check and pinned installer (exit 0 complete, 1 missing).

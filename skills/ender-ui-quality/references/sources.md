@@ -1,6 +1,6 @@
 # Skills ender-ui-quality relies on
 
-Each skill below belongs to its authors; this collection only decides when to use them. The three pinned
+Each skill below belongs to its authors; this collection only decides when to use them. The pinned
 ones were read before being pinned: `ensure-skills.sh` installs exactly that commit, never a moving branch.
 
 | Skill | Author | Source | Pinned commit | What it runs |
@@ -12,6 +12,7 @@ ones were read before being pinned: `ensure-skills.sh` installs exactly that com
 | `modern-web-guidance` | Google Chrome | plugin `modern-web-guidance@googlechrome` ([GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)) | plugin | `npx modern-web-guidance` search/retrieve |
 | `impeccable` | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [impeccable.style](https://impeccable.style) | ask | Its own scripts (context, detector) |
 | 17 web skills: `emil-design-eng`, `review-animations`, `animate`, `choreograph`, `animation-performance`, `improve-animations`, `find-animation-opportunities`, `remove-animations`, `animation-vocabulary`, `gestures`, `apple-design`, `break-ui`, `fix-layout-shift`, `mobile-native`, `pick-ui-library`, `ask-sonner`, `prototype` | Emil Kowalski | [emilkowalski/skills](https://github.com/emilkowalski/skills) `skills/<name>` | `f2a50de` | Markdown only (all 21 skills in the repo are text; `animate-expo`, `write-swift`, `ask-emil`, `learn-taste` are not used here) |
+| `transitions-ds`, `transitions-dev` | Jakub Antalik | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) `skills/<name>` | `cc33d35` | Markdown and CSS only. Free for personal and commercial use, but the collection may not be republished: install it from its repo. Its Pro recipes and the `npx transitions-*` commands are not used here |
 | `hallmark` | Hallmark contributors | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | ask | See its repo |
 | `design:accessibility-review` | Anthropic | `design` plugin ([anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)) | ask | Markdown |
 

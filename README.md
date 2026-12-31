@@ -50,6 +50,7 @@ A task takes one row, the first that matches from the top, plus every add-on tha
 | **3 · New page, site or surface** | `frontend-design` · `design-taste-frontend` · `hallmark` · `impeccable` · `modern-web-guidance` |
 | **4 · Change or improve existing UI** | `impeccable` · `emil-design-eng` · `make-interfaces-feel-better` · `frontend-design` · `modern-web-guidance` |
 | **Add-on · Motion or interaction** | `emil-design-eng` · `review-animations` · new animation `animate` · groups `choreograph` · jank `animation-performance` |
+| **Add-on · A component changes state** (press, loading, error, open/close, tabs, rows, numbers) | the motion row, plus `transitions-ds`; `transitions-dev` when it has no recipe |
 | **Add-on · Motion audit** | `improve-animations` · `find-animation-opportunities` · `remove-animations` |
 | **Add-on · Drag, swipe, sheets, springs** | `gestures` · `apple-design` |
 | **Add-on · User content, lists, counts** | `break-ui` |
@@ -121,6 +122,7 @@ fetched commit is compared with the pin. Exit code 0 means complete, 1 means som
 | `frontend-design` | installed | plugin `frontend-design@claude-plugins-official` (marketplace version, no commit pin) |
 | `modern-web-guidance` | installed | plugin `modern-web-guidance@googlechrome` (marketplace version, no commit pin) |
 | 17 skills by Emil Kowalski (`emil-design-eng`, `review-animations`, `animate`, `choreograph`, `gestures`, `break-ui`, `fix-layout-shift`…) | installed | `emilkowalski/skills@f2a50de` |
+| `transitions-ds`, `transitions-dev` by Jakub Antalik | installed | `Jakubantalik/transitions.dev@cc33d35` |
 | `impeccable`, `hallmark`, `design:accessibility-review` | **asks**, prints the source | — |
 
 Each pinned commit was read before it was pinned: what it runs is written down in
@@ -137,6 +139,7 @@ belongs to these authors:
 | `emil-design-eng`, `review-animations`, `animate`, `choreograph`, `animation-performance`, `improve-animations`, `find-animation-opportunities`, `remove-animations`, `animation-vocabulary`, `gestures`, `apple-design`, `break-ui`, `fix-layout-shift`, `mobile-native`, `pick-ui-library`, `ask-sonner`, `prototype` | Emil Kowalski | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 | `design-taste-frontend` | Leonxlnx | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
 | `make-interfaces-feel-better` | Jakub Krehel | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) |
+| `transitions-ds`, `transitions-dev` | Jakub Antalik | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) · [transitions.dev](https://transitions.dev) |
 | `hallmark` | Hallmark contributors | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) |
 | `web-design-guidelines` | Vercel | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | `frontend-design` | Anthropic | [anthropics/skills](https://github.com/anthropics/skills) |
